@@ -1,5 +1,6 @@
 package my.celium.org.bread.client;
 
+import my.celium.org.command.Arguments;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -60,7 +61,7 @@ public final class BreadCommand {
                     return 1;
                 }))
                 .then(LiteralArgumentBuilder.<S>literal("toggle")
-                        .then(RequiredArgumentBuilder.<S, String>argument("setting", StringArgumentType.word())
+                        .then(RequiredArgumentBuilder.<S, String>argument("setting", Arguments.word())
                                 .suggests((c, b) -> {
                                     for (ConfigValue<?> v : BreadMod.config.values()) {
                                         if (v.get() instanceof Boolean && !v.key().equals("enabled")) {
@@ -71,7 +72,7 @@ public final class BreadCommand {
                                 })
                                 .executes(BreadCommand::toggle)))
                 .then(LiteralArgumentBuilder.<S>literal("set")
-                        .then(RequiredArgumentBuilder.<S, String>argument("setting", StringArgumentType.word())
+                        .then(RequiredArgumentBuilder.<S, String>argument("setting", Arguments.word())
                                 .suggests((c, b) -> {
                                     for (ConfigValue<?> v : BreadMod.config.values()) {
                                         if (v.get() instanceof Number) {
@@ -80,7 +81,7 @@ public final class BreadCommand {
                                     }
                                     return b.buildFuture();
                                 })
-                                .then(RequiredArgumentBuilder.<S, Double>argument("value", DoubleArgumentType.doubleArg(0))
+                                .then(RequiredArgumentBuilder.<S, Double>argument("value", Arguments.doubleArg(0))
                                         .executes(BreadCommand::set))));
     }
 

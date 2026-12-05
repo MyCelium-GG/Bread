@@ -1,5 +1,6 @@
 package my.celium.org.bread.client;
 
+import net.minecraft.client.DeltaTracker;
 import my.celium.org.bread.BreadMod;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -12,6 +13,15 @@ public final class FpsCounter {
 
     private FpsCounter() {
     }
+
+    /** HUD callback shape before 26.4 (with the frame timer). */
+
+    public static void render(GuiGraphicsExtractor gfx, DeltaTracker tracker) {
+
+        render(gfx);
+
+    }
+
 
     public static void render(GuiGraphicsExtractor gfx) {
         Minecraft mc = Minecraft.getInstance();

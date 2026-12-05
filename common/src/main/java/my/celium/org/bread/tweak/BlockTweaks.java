@@ -1,5 +1,7 @@
 package my.celium.org.bread.tweak;
 
+import my.celium.org.bread.compat.BlockSounds;
+import net.minecraft.sounds.SoundEvent;
 import java.util.List;
 import my.celium.org.bread.BreadMod;
 import my.celium.org.bread.BreadStats;
@@ -21,7 +23,6 @@ import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.NetherWartBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.SugarCaneBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoorHingeSide;
@@ -127,7 +128,7 @@ public final class BlockTweaks {
                 ? crop.getStateForAge(0)
                 : state.setValue(NetherWartBlock.AGE, 0);
         level.setBlock(pos, replanted, Block.UPDATE_ALL);
-        level.playSound(null, pos, state.getSoundType().getBreakSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+        playBlockSound(level, pos, BlockSounds.breaking(level, state), 1.0F, 1.0F);
         level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
         BreadStats.used("harvest");
         return InteractionResult.SUCCESS_SERVER;
@@ -189,9 +190,8 @@ public final class BlockTweaks {
             return InteractionResult.SUCCESS;
         }
         level.setBlockAndUpdate(target, ladder);
-        SoundType sound = ladder.getSoundType();
-        level.playSound(null, target, sound.getPlaceSound(), SoundSource.BLOCKS,
-                (sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * 0.8F);
+        playBlockSound(level, target, BlockSounds.place(level, ladder),
+                (BlockSounds.volume(level, ladder) + 1.0F) / 2.0F, BlockSounds.pitch(level, ladder) * 0.8F);
         level.gameEvent(player, GameEvent.BLOCK_PLACE, target);
         BreadStats.used("ladder");
         stack.consume(1, player);
@@ -208,10 +208,16 @@ public final class BlockTweaks {
         }
         BlockState dirt = Blocks.DIRT.defaultBlockState();
         level.setBlockAndUpdate(pos, dirt);
-        level.playSound(null, pos, dirt.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1.0F, 0.8F);
+        playBlockSound(level, pos, BlockSounds.place(level, dirt), 1.0F, 0.8F);
         level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
         stack.hurtAndBreak(1, player, hand);
         BreadStats.used("path_to_dirt");
         return InteractionResult.SUCCESS_SERVER;
+    }
+
+    private static void playBlockSound(Level level, BlockPos pos, SoundEvent sound, float volume, float pitch) {
+        if (sound != null) {
+            level.playSound(null, pos, sound, SoundSource.BLOCKS, volume, pitch);
+        }
     }
 }

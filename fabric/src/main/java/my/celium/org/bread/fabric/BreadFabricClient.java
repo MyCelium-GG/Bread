@@ -19,7 +19,7 @@ public final class BreadFabricClient implements ClientModInitializer {
             return;
         }
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(BreadMod.ID, "fps_counter"),
-                (gfx, tracker) -> FpsCounter.render(gfx));
+                FpsCounter::render);
         KeyMappingHelper.registerKeyMapping(Zoom.KEY);
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, context) ->
                 dispatcher.register(BreadCommand.<FabricClientCommandSource>build()));

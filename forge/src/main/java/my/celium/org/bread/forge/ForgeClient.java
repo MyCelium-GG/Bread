@@ -18,7 +18,7 @@ final class ForgeClient {
     static void register() {
         RegisterKeyMappingsEvent.BUS.addListener(event -> event.register(Zoom.KEY));
         AddGuiOverlayLayersEvent.BUS.addListener(event -> event.getLayeredDraw().add(
-                Identifier.fromNamespaceAndPath(BreadMod.ID, "fps_counter"), (gfx, tracker) -> FpsCounter.render(gfx)));
+                Identifier.fromNamespaceAndPath(BreadMod.ID, "fps_counter"), FpsCounter::render));
         RegisterClientCommandsEvent.BUS.addListener(event ->
                 event.getDispatcher().register(BreadCommand.<CommandSourceStack>build()));
     }

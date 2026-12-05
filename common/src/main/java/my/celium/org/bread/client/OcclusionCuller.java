@@ -163,7 +163,7 @@ public final class OcclusionCuller {
     }
 
     private static boolean isHidden(Target t, ClientLevel level, Long2ByteOpenHashMap opaque, double x, double y, double z) {
-        double cx = Mth.clamp(x, t.minX, t.maxX), cy = Mth.clamp(y, t.minY, t.maxY), cz = Mth.clamp(z, t.minZ, t.maxZ);
+        double cx = Math.clamp(x, t.minX, t.maxX), cy = Math.clamp(y, t.minY, t.maxY), cz = Math.clamp(z, t.minZ, t.maxZ);
         double dx = cx - x, dy = cy - y, dz = cz - z;
         double distSq = dx * dx + dy * dy + dz * dz;
         if (distSq < NEAR * NEAR || distSq > FAR * FAR) {
