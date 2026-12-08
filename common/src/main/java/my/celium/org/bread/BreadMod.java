@@ -16,7 +16,7 @@ import my.celium.org.metadata.ModMetadata;
 public final class BreadMod {
     public static final String ID = "bread";
 
-    public static final ModMetadata META = ModMetadata.builder(ID, "Bread", "1.2.0")
+    public static final ModMetadata META = ModMetadata.builder(ID, "Bread", "1.3.0")
             .author("MyCelium")
             .website("https://www.curseforge.com/minecraft/mc-mods/bread-fps")
             .updateUrl("https://wiki.mycelium-gg.org/updates/bread.json")
